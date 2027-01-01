@@ -63,3 +63,17 @@
 .track{height:14px;border-radius:7px;background:#D3D6DC;overflow:hidden}
 .track div,.track>i{display:block;height:14px;border-radius:7px;background:#121316}
 .hero .track{background:#4B4E57}.hero .track div{background:#FFD21F}
+.seg{display:flex;gap:4px;padding:5px;border-radius:16px;background:#FFFFFF;flex:none}
+.seg button{flex:1;min-height:48px;border:0;border-radius:12px;background:transparent;font-size:16px;font-weight:500}
+.seg button[aria-pressed="true"]{background:#121316;color:#FFFFFF;font-weight:600}
+.st{display:flex;align-items:center;gap:4px;flex:none}
+.st button{width:48px;height:48px;border:0;border-radius:12px;background:#E9EBEE;font-size:26px;font-weight:600;line-height:1}
+.st button:active{background:#FFD21F}
+.st b{min-width:34px;text-align:center;font-size:20px;white-space:nowrap}
+.sc{overflow-y:auto}
+.ttl{font-size:34px;line-height:42px;font-weight:700;letter-spacing:-.02em}
+.lnk{min-height:48px;padding:0;border:0;background:transparent;text-decoration:underline}
+.chk{width:26px;height:26px;border:3px solid #121316;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center}
+.chk.on{background:#121316;color:#FFD21F}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.s .g2 .btn{min-height:54px;font-size:17px}

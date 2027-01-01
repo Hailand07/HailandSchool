@@ -1,59 +1,5 @@
+from common import *
 import re,json
-I={'home':'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>','cash':'<rect x="2" y="6" width="20" height="12"/><circle cx="12" cy="12" r="3"/><path d="M6 10v4M18 10v4"/>',
-'kids':'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.500a4 4 0 010 7M18 14.500c2.500 1 4 3.500 4 6.500"/>','note':'<path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h2"/>',
-'late':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>','msg':'<path d="M4 4h16v12H10l-6 5z"/>','school':'<path d="M3 21V9l9-5 9 5v12zM10 21v-6h4v6M7 12h2M15 12h2"/>',
-'back':'<path d="M15 5l-7 7 7 7"/>','go':'<path d="M9 5l7 7-7 7"/>','ok':'<path d="M4 13l5 5L20 6"/>','warn':'<path d="M12 3l10 18H2zM12 10v5M12 18v.100"/>','user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',
-'add':'<path d="M12 5v14M5 12h14"/>','lock':'<rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 018 0v4"/>','out':'<path d="M10 4H4v16h6M9 12h12M17 8l4 4-4 4"/>','key':'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',
-'phone':'<rect x="7" y="2" width="10" height="20"/><path d="M11 18h2"/>','pen':'<path d="M4 20l1-5L16 4l4 4L9 19z"/>','file':'<path d="M4 4h16v16H4zM4 9h16M10 9v11"/>','print':'<path d="M7 9V3h10v6M7 17H3V9h18v8h-4M7 14h10v7H7z"/>','sync':'<path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 4v5h-5M4 20v-5h5"/>'}
-ic=lambda n,s=26:f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'.replace('/>','></path>' if 0 else '/>')
-def fix(h): # balises SVG : fermer explicitement
-    return re.sub(r'<(path|circle|rect)([^>]*?)/>',r'<\1\2></\1>',h).replace('~','&nbsp;')
-SOON='M1ASuivre.dc.html'; ACC='M1Compte.dc.html'; SY='M1Synchro.dc.html'
-NIL='class Component extends DCLogic { renderVals() { return {}; } }'
-def page(name,title,body,js=NIL,w=390,h=844):
-    body=fix(body)
-    for t in ('div','span','a','button','label','p'): assert len(re.findall(f'<{t}[ >]',body))==body.count(f'</{t}>'),(name,t)
-    open(f'project/{name}.dc.html','w').write(f'''<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<title>{title}</title>
-<script src="./support.js"></script>
-<link rel="stylesheet" href="./hs.css">
-</head>
-<body>
-<x-dc>
-<helmet>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<style>
-body{{margin:0}}
-a{{color:#121316}}a:hover{{opacity:.85}}
-</style>
-</helmet>
-{body}
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{w},"height":{h}}}}}'>
-{js}
-</script>
-</body>
-</html>
-''')
-def hd(t,sub='',back=None,right='',me=None):
-    m=f'<a class="m" href="{back}" aria-label="Retour">{ic("back",28)}</a>' if back else (f'<button class="m" onClick="{{{{goMe}}}}" aria-label="Mon compte">{ic("user",28)}</button>' if me else f'<span class="m"></span>')
-    return f'<div class="hd">{m}<div class="n">{t}{f"<small>{sub}</small>" if sub else ""}</div>{right}</div>'
-ON='<button class="pill {{pillCls}}" onClick="{{goSync}}"><i></i>{{pill}}</button>'
-OFF=ON
-def r(t,v='',sub='',icon='',href='',cls='',vc=''):
-    tag='a' if href else 'div'; hr=f' href="{href}"' if href else ''
-    if t.startswith('<span class="h') and not href and not sub: cls+=' tt'
-    return f'<{tag} class="r {cls}"{hr}>{f'<span class="m ic">{ic(icon,24)}</span>' if icon else ""}<span class="t">{t}{f"<small>{sub}</small>" if sub else ""}</span>{f"""<span class="v {vc}">{v}</span>""" if v else ""}{ic("go",20) if href else ""}</{tag}>'
-def nav(items): return '<div class="nav">'+''.join(f'<a {"class=on " if 0 else ""}{"class=\"on\" " if i==0 else ""}href="{h}">{ic(k)}{t}</a>' for i,(t,k,h) in enumerate(items))+'</div>'
-S=lambda b:f'<div class="s">{b}</div>'
-LOGO=lambda s,d=0:f'<svg width="{s}" height="{s}" viewBox="0 0 64 64" role="img" aria-label="Logo Hailand School"><rect width="64" height="64" rx="16" fill="{"#FFFFFF" if d else "#121316"}"/><path d="M19 14v36M45 14v36" stroke="{"#121316" if d else "#FFFFFF"}" stroke-width="10"/><path d="M24 32h16" stroke="#FFD21F" stroke-width="10"/></svg>'
-KEYS='<div class="keys"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button aria-label="{{k.label}}" onClick="{{k.press}}">{{k.t}}</button></sc-for></div>'
-DOTS='<div class="dots" role="img" aria-label="{{said}}"><i class="{{d1}}"></i><i class="{{d2}}"></i><i class="{{d3}}"></i><i class="{{d4}}"></i></div>'
-DOTJS="""dots(p) { const o = { said: p.length + ' chiffres sur 4' }; [1,2,3,4].forEach((i) => { o['d' + i] = p.length >= i ? 'on' : ''; }); return o; }
-keys(press) { return ['1','2','3','4','5','6','7','8','9','','0','⌫'].map((t) => ({ t, label: t === '⌫' ? 'Effacer' : t || 'Touche vide', press: () => t && press(t) })); }"""
 # --- départ
 roles=[('Fondateur','Elhadj Mamadou Bah','M1Fondateur','school'),('Comptable','Ibrahima Camara','M1Comptable','cash'),('Direction des études','Aïssatou Sow','M1Direction','note'),('Secrétariat','Kadiatou Barry','M1Secretariat','kids'),('Enseignant','Ousmane Sylla','M1Enseignant','pen'),('Surveillant','Moussa Camara','M1Surveillant','ok')]
 page('M1Depart','Départ de la maquette',S(hd('Essayer le logiciel','Maquette, données d’exemple')+'<div class="pg">'+r('<span class="h">Première fois</span>')+r('Se connecter','','numéro et mot de passe','phone','M1Connexion.dc.html')+r('<span class="h">Tous les jours</span>')+r('Ouvrir avec son code','','sans réseau','lock','M1Ouvrir.dc.html')+r('<span class="h">Aller directement chez</span>')+''.join(r(a,'',b,i,c+'.dc.html') for a,b,c,i in roles)+'<div class="fill"></div></div>'))
@@ -151,10 +97,10 @@ home('M1Fondateur','Accueil fondateur',S(hd('GS La Réussite','Mardi 5 janvier, 
 +r('<span class="h red">Reste dû</span>',sub='142 élèves en retard',icon='late',href=SOON)+'<div class="big red">38~600~000 <em>GNF</em></div>'
 '<sc-if value="{{todo}}" hint-placeholder-val="{{ true }}"><div class="r hl" style="border-bottom: 0"><span class="m ic">'+ic('warn')+'</span><span class="t"><b>Annuler un reçu ?</b><small>A-000118, 150~000, erreur d’élève. Demandé par I.~Camara</small></span></div><div class="in hl two" style="padding-top: 4px"><button class="btn o" onClick="{{no}}" style="min-height: 54px; font-size: 18px">Non, garder</button><button class="btn" onClick="{{yes}}" style="min-height: 54px; font-size: 18px">Oui, annuler</button></div></sc-if>'
 '<sc-if value="{{said}}" hint-placeholder-val="{{ false }}"><div class="r"><span class="m ic">'+ic('ok')+'</span><span class="t">{{said}}</span><button onClick="{{undo}}" style="min-height: 48px; border: 0; background: transparent; text-decoration: underline">Revenir</button></div></sc-if>'
-+r('Écrire aux parents',icon='msg',href=SOON)+'<div class="fill"></div></div>'+nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash',SOON),('Élèves','kids',SOON),('École','school',SOON)])),'Elhadj Mamadou Bah','Fondateur','620~00~00~01',('Sans caisse','lecture et décisions'),state="{ said: '' }",own="return { said: this.state.said, todo: !this.state.said, yes: () => this.setState({ said: 'Reçu A-000118 annulé. La trace est gardée.' }), no: () => this.setState({ said: 'Le reçu A-000118 est gardé.' }), undo: () => this.setState({ said: '' }) };")
++r('Écrire aux parents',icon='msg',href=SOON)+'<div class="fill"></div></div>'+nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash',SOON),('Élèves','kids',SOON),('École','school',ECO)])),'Elhadj Mamadou Bah','Fondateur','620~00~00~01',('Sans caisse','lecture et décisions'),state="{ said: '' }",own="return { said: this.state.said, todo: !this.state.said, yes: () => this.setState({ said: 'Reçu A-000118 annulé. La trace est gardée.' }), no: () => this.setState({ said: 'Le reçu A-000118 est gardé.' }), undo: () => this.setState({ said: '' }) };")
 home('M1Comptable','Accueil comptable',S(hd('Caisse A','Ibrahima Camara',me=ACC,right=OFF)+'<div class="pg">'+r('<span class="h">Encaissé aujourd’hui</span>','17 reçus',cls='hero')+'<div class="big">2~650~000 <em>GNF</em></div>'+r('Espèces','2~150~000')+r('Orange Money','500~000')+r('<span class="h">Derniers reçus</span>',icon='note',href=SOON)+r('Alpha Soumah','175~000','A-000123, 10~h~12')+r('Kadiatou Keïta','500~000','A-000122, Orange Money')+r('Fermer la caisse',sub='ce soir, après le dernier paiement',icon='lock',href=SOON)+'<div class="fill"></div></div><div class="foot" style="padding-bottom: 12px"><a class="btn" href="'+SOON+'" style="min-height: 72px; font-size: 24px">Encaisser</a></div>'+nav([('Accueil','home','M1Comptable.dc.html'),('Caisse','cash',SOON),('Impayés','late',SOON),('Élèves','kids',SOON)])),'Ibrahima Camara','Comptable','664~11~22~33',('Caisse~A','reçus numérotés A-000…'),[['Reçu A-000123','Alpha Soumah, 10~h~12','175~000'],['Reçu A-000122','Kadiatou Keïta, 9~h~58','500~000'],['Reçu A-000121','Ousmane Condé, 9~h~40','150~000']],('Remise de Néné Sow','Seul le fondateur accorde une remise.'),code='M1Ouvrir.dc.html')
 home('M1Direction','Accueil direction',S(hd('GS La Réussite','Aïssatou Sow, direction',me=ACC,right=ON)+'<div class="pg">'+r('<span class="h">Bulletins du 1er trimestre</span>',cls='hero')+'<div class="in hero" style="margin-top: 0"><div style="font-size: 64px; line-height: 70px; font-weight: 700; letter-spacing: -.02em">14 <span style="font-size: 20px; font-weight: 500; letter-spacing: 0">classes prêtes sur 18</span></div><div class="track" style="margin: 8px 0 6px" role="img" aria-label="14 classes sur 18"><div style="width: 78%"></div></div></div>'
-+r('<span class="h red">Il manque des notes</span>',icon='warn')+r('8e~A',sub='Mathématiques, 13 notes',href=SOON,v='1',vc='red')+r('8e~B',sub='Anglais, SVT, EPS',href=SOON,v='3',vc='red')+r('10e',sub='Mathématiques, Physique-Chimie',href=SOON,v='2',vc='red')+r('<span class="h">À vérifier</span>',icon='ok')+r('9e~A',sub='toutes les notes sont là',href=SOON)+'<div class="fill"></div></div>'+nav([('Accueil','home','M1Direction.dc.html'),('Notes','note',SOON),('Élèves','kids',SOON),('École','school',SOON)])),'Aïssatou Sow','Direction des études','622~55~66~77',('Sans caisse','bulletins et classes'))
++r('<span class="h red">Il manque des notes</span>',icon='warn')+r('8e~A',sub='Mathématiques, 13 notes',href=SOON,v='1',vc='red')+r('8e~B',sub='Anglais, SVT, EPS',href=SOON,v='3',vc='red')+r('10e',sub='Mathématiques, Physique-Chimie',href=SOON,v='2',vc='red')+r('<span class="h">À vérifier</span>',icon='ok')+r('9e~A',sub='toutes les notes sont là',href=SOON)+'<div class="fill"></div></div>'+nav([('Accueil','home','M1Direction.dc.html'),('Notes','note',SOON),('Élèves','kids',SOON),('École','school',ECO)])),'Aïssatou Sow','Direction des études','622~55~66~77',('Sans caisse','bulletins et classes'))
 home('M1Secretariat','Accueil secrétariat',S(hd('GS La Réussite','Kadiatou Barry, secrétariat',me=ACC,right=ON)+'<div class="pg">'+r('<span class="h">Élèves inscrits</span>',cls='hero')+'<div class="big" style="font-size: 64px">612</div>'+r('<span class="h red">Dossiers à compléter</span>',icon='warn')+r('Sans matricule national','23',href=SOON)+r('Parent sans numéro valable','8',href=SOON)+r('<span class="h">Papiers</span>',icon='print')+r('Listes de classe',href=SOON)+r('Certificat de scolarité',href=SOON)+r('Importer une liste Excel',icon='file',href=SOON)+'<div class="fill"></div></div><div class="foot" style="padding-bottom: 12px"><a class="btn" href="'+SOON+'" style="min-height: 72px; font-size: 24px">Inscrire un élève</a></div>'+nav([('Accueil','home','M1Secretariat.dc.html'),('Élèves','kids',SOON),('Papiers','print',SOON)])),'Kadiatou Barry','Secrétariat','628~44~55~66',('Sans caisse','dossiers des élèves'))
 home('M1Enseignant','Accueil enseignant',S(hd('Ousmane Sylla','Mathématiques',me=ACC,right=OFF)+'<div class="pg">'+r('<span class="h">Notes à mettre</span>',cls='hero')+'<div class="big" style="font-size: 64px">52</div>'
 +''.join(f'<a class="r" href="{SOON}" style="min-height: 104px"><span class="t"><span style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 24px">{c}</b><span class="{x}">{n}</span></span><small>{d}</small><span class="track" style="display: block; margin-top: 8px"><div style="width: {p}%"></div></span></span>{ic("go",20)}</a>' for c,n,d,p,x in [('8e~A','31 sur 44','Composition du 1er trimestre',70,''),('10e','0 sur 39','Composition du 1er trimestre',0,'red'),('7e~A','48 sur 48','Composition du 1er trimestre',100,'')])
@@ -167,7 +113,7 @@ for nm,ti,v in (('M1Compte','Mon compte','me'),('M1Synchro','Synchronisation','s
     for a,x,z in (('vHome','home',v),):
         src=src.replace('value="{{vHome}}" hint-placeholder-val="{{ true }}"','value="{{vHome}}" hint-placeholder-val="{{ false }}"')
     open(f'project/{nm}.dc.html','w').write(src)
-page('M1ASuivre','Écran à venir',S(hd('Pas encore dessiné','Maquette','M1Depart.dc.html')+'<div class="pg"><div class="in" style="padding-top: 40px"><p style="font-size: 26px; line-height: 36px; font-weight: 700">Cet écran arrive dans un prochain module.</p><p style="margin-top: 16px; font-size: 18px; line-height: 28px">Ordre : mon école, élèves, caisse, notes et bulletins, messages.</p></div><div class="fill"></div></div><div class="foot"><a class="btn" href="M1Depart.dc.html">Choisir un autre rôle</a></div>'))
+page('M1ASuivre','Écran à venir',S(hd('Pas encore dessiné','Maquette','M1Depart.dc.html')+'<div class="pg"><div class="in" style="padding-top: 40px"><p style="font-size: 26px; line-height: 36px; font-weight: 700">Cet écran arrive dans un prochain module.</p><p style="margin-top: 16px; font-size: 18px; line-height: 28px">Ordre : élèves, caisse, notes et bulletins, messages.</p></div><div class="fill"></div></div><div class="foot"><a class="btn" href="M1Depart.dc.html">Choisir un autre rôle</a></div>'))
 # --- charte
 sw=lambda c,n,u,b='':f'<div style="display: flex; align-items: center; gap: 14px"><div style="width: 64px; height: 64px; border-radius: 16px; background: {c}; {b}"></div><div><b>{n}</b><br>{u}</div></div>'
 page('Charte2','Charte A + B',f'''<div class="s" style="width: 1280px; height: 1000px; padding: 56px 64px; gap: 36px; overflow: hidden">
