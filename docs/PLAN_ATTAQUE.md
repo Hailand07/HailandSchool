@@ -61,6 +61,29 @@ Le code est écrit par Claude : le temps de développement n'est plus la contrai
 
 Contrainte qui ne bouge pas : une école ne change d'outil qu'à la rentrée d'octobre. Les pilotes peuvent démarrer dès que les étapes 2 et 3 sont livrées, en cours d'année scolaire 2026-2027.
 
+### 4 bis. Règles de la phase C (décidées avec le porteur le 01/01/2027)
+
+**Aucun code pendant cette phase.** L'application, la base et le déploiement ne bougent pas. Le travail porte uniquement sur la [maquette](https://claude.ai/artifact/6Qt9kwN7D88bczGAJcRjNn) : tous les écrans et tout le flux. Le porteur vérifie, demande des améliorations, et la boucle continue jusqu'à « validé ». Le code ne reprend qu'à sa demande et suit exactement les écrans validés. Un écran validé ne change plus sans son accord.
+
+Ordre de travail :
+
+| Lot | Contenu | État |
+| --- | --- | --- |
+| C.1 | Trois directions visuelles (A Le registre, B Les repères, C L'indigo) sur l'accueil du fondateur, l'encaissement et le bulletin ; choix ou mélange | À choisir par le porteur |
+| C.2 | Charte définitive : couleurs, typographie, icônes, boutons, logo provisoire | Après C.1 |
+| C.3 | Connexion et accueils de tous les rôles | À venir |
+| C.4 | École et élèves | À venir |
+| C.5 | Frais et caisse | À venir |
+| C.6 | Notes et bulletins | À venir |
+| C.7 | Messages et tableau de bord | À venir |
+| C.8 | Version ordinateur pour la direction, le secrétariat et le comptable | À venir |
+
+Chaque module est une maquette cliquable qui se comporte comme l'application, avec des données d'exemple : navigation complète par rôle, recherche, saisie, soldes mis à jour, contrôles de saisie, confirmations, interrupteur « hors ligne ». Rien n'est enregistré, et il n'y a ni vrai SMS, ni impression, ni paiement.
+
+Écrans manquants dans la première maquette, à couvrir : accueils direction, secrétariat, enseignant ; année, périodes, classes, matières, coefficients, grille de frais, utilisateurs et téléphones ; onglets Paiements et Notes, réinscription, reprise des soldes, listes de classe, certificat ; Orange Money avec référence, annulation et validation, vérification d'un reçu ; création d'évaluation, appréciations et décisions, relevé annuel ; listes vides, erreurs, hors ligne, saisie refusée, mot de passe à changer.
+
+Exigences de design : lisible en plein soleil et sur un petit Android, facile pour une personne peu à l'aise avec le numérique, montants jamais coupés en fin de ligne.
+
 ## 5. Registre des hypothèses provisoires
 
 Chaque règle non sourcée est codée comme un paramètre, avec un identifiant `HYP-xx` en commentaire dans le code. Quand le terrain tranche, on met à jour la ligne, puis le paramètre par défaut.
@@ -224,3 +247,4 @@ Objectif : remplacer les hypothèses par des faits avant de figer les modules 3 
 | 26/11/2026 | Migration 2 : registre de synchronisation lisible malgré l'activation automatique de la sécurité par ligne ; droits par défaut de Supabase retirés | Contrôle de sécurité du projet ; sans correction, toute synchronisation aurait échoué et les fonctions d'administration auraient été appelables |
 | 26/11/2026 | Ajout de la phase C « Conception » avant les étapes 2 à 5 ; calendrier exprimé en prérequis et validations, plus en semaines | Demande du porteur : valider architecture, design, écrans et flux avant de coder ; le code est écrit par Claude |
 | 26/11/2026 | Connexion par adresse technique dérivée du numéro (HYP-11) | Fournisseur « téléphone » désactivé sur le projet, il exige un service SMS |
+| 01/01/2027 | Phase C détaillée (section 4 bis) : maquettes cliquables validées module par module, aucun code pendant la phase, design choisi en premier | Décision du porteur |
