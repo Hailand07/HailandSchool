@@ -69,7 +69,7 @@ Ordre de travail :
 
 | Lot | Contenu | État |
 | --- | --- | --- |
-| C.1 | Trois directions visuelles comparées | **Choisi : A + B.** Style de A (registre : papier réglé, encre noire, rouge réservé à ce qui est dû), gros caractères de B |
+| C.1 | Trois directions visuelles comparées | **Noir et gros caractères.** Noir de A, gros caractères de B, sans l'aspect cahier (retiré par le porteur) : bandeau noir avec le chiffre du jour, fond gris clair, blocs blancs, jaune pour l'attention, rouge pour ce qui est dû. À valider |
 | C.2 | Charte définitive : couleurs, typographie, icônes, boutons, logo provisoire | Maquette prête, à valider |
 | C.3 | Connexion et accueils de tous les rôles | Maquette cliquable prête (13 écrans), à valider |
 | C.4 | École et élèves | À venir |
@@ -263,3 +263,4 @@ Objectif : remplacer les hypothèses par des faits avant de figer les modules 3 
 | 26/11/2026 | Connexion par adresse technique dérivée du numéro (HYP-11) | Fournisseur « téléphone » désactivé sur le projet, il exige un service SMS |
 | 01/01/2027 | Phase C détaillée (section 4 bis) : maquettes cliquables validées module par module, aucun code pendant la phase, design choisi en premier | Décision du porteur |
 | 01/01/2027 | Sorties de caisse : restent en V2 avec les dépenses ; le MVP garde 58 écrans | Décision du porteur |
+| 01/01/2027 | Style cahier (lignes, marge rouge) abandonné au profit d'un style noir avec blocs blancs | Demande du porteur |

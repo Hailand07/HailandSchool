@@ -1,49 +1,65 @@
-/* Hailand School, charte A + B : registre, gros caractères */
-.s{width:390px;height:844px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#FFFFFF;color:#17181C;font-family:Lexend,sans-serif;font-size:17px;line-height:24px}
+/* Hailand School : noir franc, fond gris clair, blocs blancs, gros caractères, jaune pour attirer l'œil */
+.s{width:390px;height:844px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#E9EBEE;color:#121316;font-family:Lexend,sans-serif;font-size:17px;line-height:24px}
 .s *{box-sizing:border-box}
 .s a{color:inherit}
 .s button{font:inherit;color:inherit;cursor:pointer}
 .s a:focus-visible,.s button:focus-visible,.s input:focus-visible{outline:3px solid #2F6FED;outline-offset:2px}
-.hd{min-height:76px;background:#17181C;color:#FFFFFF;display:flex;align-items:center;padding-right:16px;flex:none}
-.hd .m{width:54px;height:76px;flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none}
-.hd .n{flex:1;padding-left:12px;font-size:20px;font-weight:600;text-decoration:none;line-height:26px}
-.hd small{display:block;font-size:15px;line-height:20px;font-weight:400;color:#D3D6DE}
+.hd{min-height:76px;background:#121316;color:#FFFFFF;display:flex;align-items:center;padding-right:18px;flex:none}
+.hd .m{width:60px;height:76px;flex:none;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.hd span.m{width:20px}
+.hd button{border:0;background:transparent;color:#FFFFFF}
+.hd .n{flex:1;font-size:20px;font-weight:600;line-height:26px}
+.hd small{display:block;font-size:15px;line-height:20px;font-weight:400;color:#C9CCD3}
 .pill{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;text-decoration:none}
 .pill i{width:11px;height:11px;border-radius:50%;background:#FFFFFF}
-.pill.off i{background:#FFD84D}
-.pg{flex:1;min-height:0;display:flex;flex-direction:column;background:linear-gradient(90deg,transparent 52px,#E0666B 52px,#E0666B 54px,transparent 54px)}
-.r{display:flex;align-items:center;min-height:54px;padding:5px 16px 5px 0;border:0;border-bottom:1px solid #C9D8E8;text-decoration:none;text-align:left;width:100%;background:transparent;flex:none}
-.r .m{width:54px;flex:none;display:flex;justify-content:center}
-.r .t{flex:1;padding-left:12px;min-width:0}
-.r small{display:block;font-size:15px;line-height:20px;font-weight:400;color:#4A4D57}
-.r b,.r strong{font-weight:600}
-.r .v{font-weight:600;white-space:nowrap;padding-left:8px}
-.h{font-weight:600;font-size:18px}
-.big{padding:0 12px 0 66px;font-size:46px;line-height:66px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;border-bottom:1px solid #C9D8E8;flex:none}
-.big em{font-style:normal;font-size:17px;font-weight:500;letter-spacing:0}
-.red{color:#B3202A}
-.hl{background:linear-gradient(90deg,transparent 54px,#FFF1A6 54px)}
-.fill{flex:1;background-image:repeating-linear-gradient(transparent 0,transparent 53px,#C9D8E8 53px,#C9D8E8 54px)}
-.in{padding:12px 16px 12px 66px;flex:none}
-.in p{margin:0}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:2px solid #17181C;border-radius:4px;background:#17181C;font-size:20px;font-weight:600;text-decoration:none;text-align:center}
-.s .btn{color:#FFFFFF;font-size:20px;font-weight:600}
-.hd button{border:0;background:transparent;color:#FFFFFF}
+.pill.off i{background:#FFD21F}
+.pg{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px;padding:10px}
+.r{display:flex;align-items:center;gap:12px;min-height:54px;padding:5px 14px;border:0;border-radius:14px;background:#FFFFFF;text-decoration:none;text-align:left;width:100%;flex:none}
 .s .r{font-size:17px}
-.s .btn.o{background:#FFFFFF;color:#17181C}
-.s .btn.no{background:#E3E6EB;border-color:#E3E6EB;color:#55585F}
+.r .m{display:none}
+.r .m.ic{width:40px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#121316;color:#FFFFFF}
+.r .t{flex:1;min-width:0}
+.r small{display:block;font-size:15px;line-height:20px;font-weight:400;color:#4B4E57}
+.r b,.r strong{font-weight:600}
+.r .v{font-weight:600;white-space:nowrap}
+.r.tt{background:transparent;min-height:44px;padding:8px 6px 0}
+.r.tt .m.ic{width:26px;height:26px;background:transparent;color:inherit}
+.h{font-weight:600;font-size:18px}
+.hero{background:#121316;color:#FFFFFF;margin:-10px -10px 4px;width:auto;border-radius:0 0 28px 28px}
+.r.tt.hero{background:#121316;border-radius:0;margin-bottom:-7px;padding:4px 22px 0;min-height:40px}
+.in.hero{padding:4px 22px 22px}
+.big{background:#121316;color:#FFFFFF;margin:0 -10px 4px;border-radius:0 0 28px 28px;padding:0 12px 14px 22px;font-size:52px;line-height:66px;font-weight:700;letter-spacing:-.03em;white-space:nowrap;flex:none}
+.big em{font-style:normal;font-size:17px;font-weight:500;letter-spacing:0}
+.big.red{background:#FFFFFF;color:#B3202A;margin:-12px 0 0;border-radius:0 0 14px 14px;padding:0 14px 6px;font-size:42px;line-height:52px}
+.red{color:#B3202A}
+.hl{background:#FFD21F}
+.r.hl{border-radius:14px 14px 0 0}
+.r.hl small{color:#121316}
+.r+.in.hl,.in.hl.two{margin-top:-7px;border-radius:0 0 14px 14px;padding:6px 14px 14px}
+.in.hl{border-radius:14px}
+.fill{flex:1}
+.in{padding:12px 14px;flex:none}
+.in.w{background:#FFFFFF;border-radius:14px}
+.in p{margin:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;border:2px solid #121316;border-radius:16px;background:#121316;text-decoration:none;text-align:center}
+.s .btn{color:#FFFFFF;font-size:20px;font-weight:600}
+.s .btn.o{background:#FFFFFF;color:#121316}
+.s .btn.no{background:#D3D6DC;border-color:#D3D6DC;color:#4B4E57}
 .two{display:flex;gap:10px}
-.foot{padding:12px 16px 18px;border-top:2px solid #17181C;background:#FFFFFF;display:flex;flex-direction:column;gap:10px;flex:none}
-.nav{display:flex;border-top:2px solid #17181C;background:#FFFFFF;flex:none}
-.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0 12px;font-size:15px;line-height:20px;text-decoration:none}
-.nav a.on{background:#17181C;color:#FFFFFF;font-weight:600}
-.f{display:block;padding:14px 16px 0 66px;flex:none}
-.f input{display:block;width:100%;height:50px;padding:0;border:0;border-bottom:2px solid #17181C;border-radius:0;background:transparent;font:500 24px Lexend,sans-serif;color:#17181C}
-.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #17181C;flex:none}
-.keys button{min-height:68px;border:0;border-right:1px solid #C9D8E8;border-bottom:1px solid #C9D8E8;background:#FFFFFF;font-size:30px;font-weight:500}
-.keys button:active{background:#E7EEF6}
+.foot{padding:8px 10px 14px;display:flex;flex-direction:column;gap:10px;flex:none}
+.nav{display:flex;gap:4px;padding:6px 8px 10px;background:#FFFFFF;flex:none}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border-radius:14px;font-size:15px;line-height:20px;text-decoration:none}
+.nav a.on{background:#121316;color:#FFFFFF;font-weight:600}
+.nav a.on svg{color:#FFD21F}
+.f{display:block;padding:10px 6px 0;flex:none}
+.f input{display:block;width:100%;height:58px;margin-top:6px;padding:0 16px;border:2px solid #121316;border-radius:14px;background:#FFFFFF;font:500 24px Lexend,sans-serif;color:#121316}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 10px 12px;flex:none}
+.keys button{min-height:66px;border:0;border-radius:16px;background:#FFFFFF;font-size:30px;font-weight:600}
+.keys button:active{background:#FFD21F}
+.keys button[aria-label="Touche vide"]{visibility:hidden}
 .dots{display:flex;gap:18px}
-.dots i{width:24px;height:24px;border:3px solid #17181C;border-radius:50%}
-.dots i.on{background:#17181C}
-.track{height:14px;border:2px solid #17181C;background:#FFFFFF}
-.track div{height:10px;background:#17181C}
+.dots i{width:26px;height:26px;border:3px solid #121316;border-radius:50%}
+.dots i.on{background:#121316}
+.track{height:14px;border-radius:7px;background:#D3D6DC;overflow:hidden}
+.track div,.track>i{display:block;height:14px;border-radius:7px;background:#121316}
+.hero .track{background:#4B4E57}.hero .track div{background:#FFD21F}
