@@ -9,3 +9,13 @@ v=L('M2Notes');console.log(v().avg);v().cycles[0].pick();console.log(v().avg,v()
 v=L('M2Annee');v().kinds[1].pick();console.log(v().msg.slice(0,20));v().go();v().yes();console.log(v().terms.map(x=>x.s).join());
 v=L('M2Matieres');v().type({target:{value:'eps'}});console.log(v().dup);v().type({target:{value:'arabe'}});v().add();console.log(v().count,v().rows.at(-1).n);
 v=L('M2Equipe');v().rows[1].open();v().askCut();v().yes();console.log(v().seen);v().askOut();v().yes();console.log(v().count,v().msg);v().add();v().create();console.log(v().err);v().setN({target:{value:'Sira Diaby'}});v().setT({target:{value:'620 00 00 01'}});console.log(v().err);v().setT({target:{value:'655 44 33 22'}});v().create();v().finish();console.log(v().count,v().msg);
+console.log('--- élèves');const ty=(x)=>({target:{value:x}});
+v=L('M3Paiements');console.log(v().owe,v().paid,v().later,v().total,v().dues.map(x=>x.n+x.v).join(),v().laterWhen);
+v=L('M3NotesEleve');console.log(v().avg,v().rank);
+v=L('M3Eleves');console.log(v().rows.map(x=>x.n+' '+x.v).join(' | '));v().type(ty('keita'));console.log(v().rows.length);v().type(ty('622 33'));console.log(v().rows.length);v().type(ty('zzz'));console.log(v().none);
+v=L('M3ElevesSecretariat');console.log(v().rows.map(x=>x.v).join());v().rows[4].open();v().typeTel(ty('12'));v().saveTel();console.log(v().telErr);v().typeTel(ty('622110099'));v().saveTel();console.log(v().phone,v().noTel);v().askMove();v().moves[0].pick();console.log(v().cl,v().msg);v().askLeave();v().leave();console.log(v().rows.length);
+v=L('M3Inscrire');v().next();console.log(v().err);v().setPn(ty('mariama'));v().setFn(ty('Diallo'));console.log(v().twin);v().sex[0].pick();v().setDn(ty('31022015'));v().next();console.log(v().dn,v().err);v().setDn(ty('03022015'));v().next();v().classes[1].pick();console.log(v().room);v().next();v().setPt(ty('622334455'));console.log(v().sib);v().setGn(ty('T D'));v().rel[0].pick();v().next();console.log(v().s4,v().recap);
+v=L('M3Import');v().pick();v().to2();v().cols[3].turn();v().to3();console.log(v().ready,v().errs.length);v().errs[0].yes();v().errs[0].yes();v().errs[0].no();console.log(v().ready,v().goT,v().endMsg);
+v=L('M3Soldes');console.log(v().rows[0].s,v().sum);v().rows[1].type(ty('9000000'));console.log(v().koT);v().rows[1].type(ty('850000'));v().save();console.log(v().rows[1].s,v().msg);
+v=L('M3Reinscrire');v().all();v().rows[1].flip();v().go();console.log(v().n,v().where.map(x=>x.c+x.n).join(),v().rest);
+v=L('M3Papiers');v().flip();console.log(v().lines[4].t);v().share();console.log(v().msg);v().kinds[1].pick();v().type(ty('fatou'));v().hits[0].pick();v().share();console.log(v().nm,v().born,v().msg);

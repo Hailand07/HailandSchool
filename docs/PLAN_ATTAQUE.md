@@ -72,7 +72,7 @@ Ordre de travail :
 | C.1 | Trois directions visuelles comparées | **Noir et gros caractères.** Noir de A, gros caractères de B, sans l'aspect cahier (retiré par le porteur) : bandeau noir avec le chiffre du jour, fond gris clair, blocs blancs, jaune pour l'attention, rouge pour ce qui est dû. **Validé le 01/01/2027** |
 | C.2 | Charte définitive : couleurs, typographie, icônes, boutons, logo provisoire | **Validé le 01/01/2027** |
 | C.3 | Connexion et accueils de tous les rôles | **Validé le 01/01/2027** (13 écrans) |
-| C.4 | École et élèves | Mon école : 9 écrans prêts, à valider. Élèves : à venir |
+| C.4 | École et élèves | Mon école : **validé le 01/01/2027** (9 écrans). Élèves : 9 écrans prêts, à valider |
 | C.5 | Frais et caisse | À venir |
 | C.6 | Notes et bulletins | À venir |
 | C.7 | Messages et tableau de bord | À venir |
@@ -265,3 +265,4 @@ Objectif : remplacer les hypothèses par des faits avant de figer les modules 3 
 | 01/01/2027 | Sorties de caisse : restent en V2 avec les dépenses ; le MVP garde 58 écrans | Décision du porteur |
 | 01/01/2027 | Style cahier (lignes, marge rouge) abandonné au profit d'un style noir avec blocs blancs | Demande du porteur |
 | 01/01/2027 | Style noir et module 1 (connexion et accueils) validés ; module 2 « Mon école » présenté | Validation du porteur |
+| 01/01/2027 | Module 2 « Mon école » validé ; les frais et l'équipe sont réservés au fondateur ; module 3 « Élèves » présenté, avec une vue par rôle (la direction et le secrétariat ne voient pas l'argent) | Le porteur a demandé de continuer |

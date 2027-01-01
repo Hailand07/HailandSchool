@@ -54,3 +54,13 @@ KEYS='<div class="keys"><sc-for list="{{keys}}" as="k" hint-placeholder-count="1
 DOTS='<div class="dots" role="img" aria-label="{{said}}"><i class="{{d1}}"></i><i class="{{d2}}"></i><i class="{{d3}}"></i><i class="{{d4}}"></i></div>'
 DOTJS="""dots(p) { const o = { said: p.length + ' chiffres sur 4' }; [1,2,3,4].forEach((i) => { o['d' + i] = p.length >= i ? 'on' : ''; }); return o; }
 keys(press) { return ['1','2','3','4','5','6','7','8','9','','0','⌫'].map((t) => ({ t, label: t === '⌫' ? 'Effacer' : t || 'Touche vide', press: () => t && press(t) })); }"""
+
+FNAV=lambda on=3: nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash',SOON),('Élèves','kids','M3Eleves.dc.html'),('École','school',ECO)],on)
+F="const f = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0');"
+SEG=lambda v,l:f'<div class="seg" role="group" aria-label="{l}"><sc-for list="{{{{{v}}}}}" as="x" hint-placeholder-count="3"><button aria-pressed="{{{{x.on}}}}" onClick="{{{{x.pick}}}}">{{{{x.t}}}}</button></sc-for></div>'
+IF=lambda c,b,p='false':f'<sc-if value="{{{{{c}}}}}" hint-placeholder-val="{{{{ {p} }}}}">{b}</sc-if>'
+BK=lambda fn,t,sub='':f'<div class="hd"><button class="m" onClick="{{{{{fn}}}}}" aria-label="Retour">{ic("back",28)}</button><div class="n">{t}{f"<small>{sub}</small>" if sub else ""}</div></div>'
+W=lambda b:f'<div style="width: 390px; height: 844px">{b}</div>'
+IC=lambda n:f'<span class="m ic">{ic(n,24)}</span>'
+SEGJS="seg(list, cur, key) { return list.map((t) => ({ t, on: t === cur ? 'true' : 'false', pick: () => this.setState({ [key]: t, msg: '' }) })); }"
+C=lambda init,meth,rv:f"class Component extends DCLogic {{\nconstructor(p) {{ super(p); this.state = {init}; }}\n{SEGJS}\n{meth}\nrenderVals() {{\n{F}\nconst s = this.state, set = (o) => () => this.setState(o);\n{rv}\n}}\n}}"

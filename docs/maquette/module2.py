@@ -1,13 +1,4 @@
 from common import *
-FNAV=lambda on=3: nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash',SOON),('Élèves','kids',SOON),('École','school',ECO)],on)
-F="const f = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0');"
-SEG=lambda v,l:f'<div class="seg" role="group" aria-label="{l}"><sc-for list="{{{{{v}}}}}" as="x" hint-placeholder-count="3"><button aria-pressed="{{{{x.on}}}}" onClick="{{{{x.pick}}}}">{{{{x.t}}}}</button></sc-for></div>'
-IF=lambda c,b,p='false':f'<sc-if value="{{{{{c}}}}}" hint-placeholder-val="{{{{ {p} }}}}">{b}</sc-if>'
-BK=lambda fn,t,sub='':f'<div class="hd"><button class="m" onClick="{{{{{fn}}}}}" aria-label="Retour">{ic("back",28)}</button><div class="n">{t}{f"<small>{sub}</small>" if sub else ""}</div></div>'
-W=lambda b:f'<div style="width: 390px; height: 844px">{b}</div>'
-IC=lambda n:f'<span class="m ic">{ic(n,24)}</span>'
-SEGJS="seg(list, cur, key) { return list.map((t) => ({ t, on: t === cur ? 'true' : 'false', pick: () => this.setState({ [key]: t, msg: '' }) })); }"
-C=lambda init,meth,rv:f"class Component extends DCLogic {{\nconstructor(p) {{ super(p); this.state = {init}; }}\n{SEGJS}\n{meth}\nrenderVals() {{\n{F}\nconst s = this.state, set = (o) => () => this.setState(o);\n{rv}\n}}\n}}"
 # 1 Mon école
 page('M2Ecole','Mon école',W(IF('menu',S(hd('Mon école','Réglages, année 2026-2027','M1Fondateur.dc.html')+'<div class="pg"><div class="in hero"><div class="ttl">{{name}}</div><p>{{place}}</p><p>{{tel}}</p></div>'
 +f'<button class="r" onClick="{{{{edit}}}}">{IC("pen")}<span class="t">Nom, adresse, reçu</span>{ic("go",20)}</button>'
@@ -75,3 +66,12 @@ yes: () => s.q === 'cut' ? this.setState({ q: '', m: s.m.map((x, i) => i === s.i
 nn: s.nn, nt: s.nt, setN: (e) => this.setState({ nn: e.target.value }), setT: (e) => this.setState({ nt: e.target.value }), roles: ['Enseignant', 'Comptable', 'Secrétariat', 'Surveillant', 'Direction', 'Fondateur'].map((t) => ({ t, on: t === s.nr ? 'true' : 'false', cls: t === s.nr ? 'btn' : 'btn o', pick: set({ nr: t }) })), what: W[s.nr], err: s.tried ? err : '',
 create: () => err ? this.setState({ tried: true }) : this.setState({ v: 'made' }), finish: () => this.setState({ v: 'list', msg: s.nn.trim() + ' est dans l’équipe.', m: [...s.m, [s.nn.trim(), s.nr, s.nt, '', 'pas encore connecté']] }) };"""))
 equipe('M2Equipe','Équipe','list'); equipe('M2Ajouter','Ajouter une personne','add')
+
+# Mon école vu par la direction : ni frais, ni équipe, retour vers son accueil
+def direction(src,dst,cut=()):
+    s=open(f'project/{src}.dc.html').read().replace('M1Fondateur.dc.html','M1Direction.dc.html')
+    for a in ('Ecole','Annee','Classes','Matieres','Notes'): s=s.replace(f'M2{a}.dc.html',f'M2{a}Direction.dc.html')
+    for a in cut: s,n=re.subn(r'<a class="r[^>]*href="'+a+r'\.dc\.html".*?</a>','',s); assert n==1,a
+    s=s.replace('Argent','Notes').replace(fix(ic('cash')),fix(ic('note'))).replace('M3Eleves.','M3ElevesDirection.')
+    open(f'project/{dst}.dc.html','w').write(s)
+for a in ('Ecole','Annee','Classes','Matieres','Notes'): direction('M2'+a,f'M2{a}Direction',('M2Frais','M2Equipe') if a=='Ecole' else ())
