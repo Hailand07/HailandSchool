@@ -69,7 +69,7 @@ Ordre de travail :
 
 | Lot | Contenu | État |
 | --- | --- | --- |
-| C.1 | Trois directions visuelles (A Le registre, B Les repères, C L'indigo) sur l'accueil du fondateur, l'encaissement et le bulletin ; choix ou mélange | À choisir par le porteur |
+| C.1 | Trois directions visuelles comparées | **Choisi : A + B.** Style de A (registre : papier réglé, encre noire, rouge réservé à ce qui est dû), gros caractères de B |
 | C.2 | Charte définitive : couleurs, typographie, icônes, boutons, logo provisoire | Après C.1 |
 | C.3 | Connexion et accueils de tous les rôles | À venir |
 | C.4 | École et élèves | À venir |
@@ -83,6 +83,20 @@ Chaque module est une maquette cliquable qui se comporte comme l'application, av
 Écrans manquants dans la première maquette, à couvrir : accueils direction, secrétariat, enseignant ; année, périodes, classes, matières, coefficients, grille de frais, utilisateurs et téléphones ; onglets Paiements et Notes, réinscription, reprise des soldes, listes de classe, certificat ; Orange Money avec référence, annulation et validation, vérification d'un reçu ; création d'évaluation, appréciations et décisions, relevé annuel ; listes vides, erreurs, hors ligne, saisie refusée, mot de passe à changer.
 
 Exigences de design : lisible en plein soleil et sur un petit Android, facile pour une personne peu à l'aise avec le numérique, montants jamais coupés en fin de ligne.
+
+### 4 ter. Inventaire des écrans du MVP : 58 écrans téléphone et 8 documents à imprimer
+
+| Module | Nombre | Écrans |
+| --- | --- | --- |
+| Connexion et accueils | 13 | Connexion ; Choix de l'école ; Nouveau mot de passe ; Création du code ; Ouverture par code ; Accueil fondateur ; Accueil direction ; Accueil comptable ; Accueil secrétariat ; Accueil enseignant ; Accueil surveillant ; Mon compte ; Synchronisation : en attente et refusées |
+| Mon école | 9 | Informations et en-tête ; Année et périodes ; Liste des classes ; Classe : matières, coefficients, enseignants ; Matières ; Grille de frais ; Règles de notation ; Utilisateurs et téléphones ; Ajouter une personne |
+| Élèves | 9 | Liste et recherche ; Fiche : dossier ; Fiche : paiements ; Fiche : notes ; Nouvelle inscription ; Import Excel ; Reprise des soldes ; Réinscription ; Listes de classe et certificats |
+| Frais et caisse | 12 | Caisse du jour ; Encaissement ; Référence Orange Money ou MoMo ; Reçu ; Historique des reçus ; Échéancier et remises d'un élève ; Demande d'annulation ; Validation d'une annulation ; Clôture de caisse ; Impayés ; En règle ou non ; Vérification d'un reçu par QR |
+| Notes et bulletins | 8 | Mes classes (enseignant) ; Évaluations et création ; Saisie des notes ; Avancement par classe ; Relecture et verrouillage ; Appréciations et décisions ; Aperçu et partage des bulletins ; Bilan annuel et passage |
+| Messages et pilotage | 7 | Tableau de bord ; Recouvrement par classe ; Journal des annulations ; Relance des impayés ; Annonce aux parents ; Modèles de messages ; Messages envoyés et crédits |
+| Documents à imprimer | 8 | Reçu ; Bulletin ; Relevé annuel ; Procès-verbal de conseil ; Certificat de scolarité ; Liste de classe ; Liste « en règle ou non » ; Lettre de rappel |
+
+Non comptés : états d'un même écran (liste vide, erreur, hors ligne, confirmation) et version ordinateur (lot C.8).
 
 ## 5. Registre des hypothèses provisoires
 
