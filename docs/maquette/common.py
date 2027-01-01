@@ -55,7 +55,7 @@ DOTS='<div class="dots" role="img" aria-label="{{said}}"><i class="{{d1}}"></i><
 DOTJS="""dots(p) { const o = { said: p.length + ' chiffres sur 4' }; [1,2,3,4].forEach((i) => { o['d' + i] = p.length >= i ? 'on' : ''; }); return o; }
 keys(press) { return ['1','2','3','4','5','6','7','8','9','','0','⌫'].map((t) => ({ t, label: t === '⌫' ? 'Effacer' : t || 'Touche vide', press: () => t && press(t) })); }"""
 
-FNAV=lambda on=3: nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash',SOON),('Élèves','kids','M3Eleves.dc.html'),('École','school',ECO)],on)
+FNAV=lambda on=3: nav([('Accueil','home','M1Fondateur.dc.html'),('Argent','cash','M4ImpayesFondateur.dc.html'),('Élèves','kids','M3Eleves.dc.html'),('École','school',ECO)],on)
 F="const f = (n) => String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g, '\\u00a0');"
 SEG=lambda v,l:f'<div class="seg" role="group" aria-label="{l}"><sc-for list="{{{{{v}}}}}" as="x" hint-placeholder-count="3"><button aria-pressed="{{{{x.on}}}}" onClick="{{{{x.pick}}}}">{{{{x.t}}}}</button></sc-for></div>'
 IF=lambda c,b,p='false':f'<sc-if value="{{{{{c}}}}}" hint-placeholder-val="{{{{ {p} }}}}">{b}</sc-if>'

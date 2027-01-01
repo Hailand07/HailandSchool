@@ -19,3 +19,14 @@ v=L('M3Import');v().pick();v().to2();v().cols[3].turn();v().to3();console.log(v(
 v=L('M3Soldes');console.log(v().rows[0].s,v().sum);v().rows[1].type(ty('9000000'));console.log(v().koT);v().rows[1].type(ty('850000'));v().save();console.log(v().rows[1].s,v().msg);
 v=L('M3Reinscrire');v().all();v().rows[1].flip();v().go();console.log(v().n,v().where.map(x=>x.c+x.n).join(),v().rest);
 v=L('M3Papiers');v().flip();console.log(v().lines[4].t);v().share();console.log(v().msg);v().kinds[1].pick();v().type(ty('fatou'));v().hits[0].pick();v().share();console.log(v().nm,v().born,v().msg);
+console.log('--- caisse');
+v=L('M4Caisse');console.log(v().total,v().n);v().modes[1].pick();console.log(v().total,v().n);
+v=L('M4Encaisser');v().found[0].pick();console.log(v().amt,v().goes);['1','0','000'].forEach(k=>v().keys.find(x=>x.t===k).p());console.log(v().amt,v().goes,v().ko);v().keys.find(x=>x.t==='0').p();console.log(v().amt,v().goes);['000'].forEach(k=>v().keys.find(x=>x.t===k).p());console.log(v().goes,v().ko);
+v=L('M4Encaisser');v().found[0].pick();v().modes[1].pick();v().next();v().typeRef(ty('om-900122'));v().seen();console.log(v().dup,v().refKo);v().typeRef(ty('ci270105.77'));v().pay();console.log(v().rno,v().ramt,v().rwords,v().rmode,v().lines.map(x=>x.n+x.v).join(),v().restT,v().rest);v().again();console.log(v().rno);
+const wd=new Function(fs.readFileSync('project/M4Recu.dc.html','utf8').match(/const U = [\s\S]*?return t\[0\][^\n]*\n/)[0]+'return words')();[1e6,2.5e6,80000,71000,200000,181500,21000,1725000,280].forEach(n=>console.log(n,wd(n)));
+v=L('M4Recus');v().type(ty('118'));console.log(v().rows.length,v().rows[0].hl);v().type(ty(''));v().rows[0].open();v().ask();v().whys[1].pick();v().typeTxt(ty('erreur'));v().go();console.log(v().pend,v().free);
+v=L('M4Echeancier');console.log(v().total,v().rows.map(x=>x.n+' '+x.v+' '+x.s).join(' | '));v().give();v().whys[0].pick();for(let i=0;i<5;i++)v().more();console.log(v().sib,v().sum,v().from,v().month);v().save();console.log(v().total,v().rows[4].v,v().cut);
+v=L('M4Cloture');v().rows[0].type(ty('107'));v().next();console.log(v().gapT,v().gap,v().cant);v().back();v().rows[1].type(ty('1'));v().next();console.log(v().good,v().sum);v().close();
+v=L('M4Impayes');console.log(v().sumC,v().sumA);for(const w of v().rows){w.open();const o=v();if(/-/.test(o.oth+o.othA)||o.othA==='0')throw w.c;o.back()}
+v=L('M4EnRegle');console.log(v().rows.map(x=>x.n).join(),v().rest);v().type(ty('alpha'));v().rows[0].open();console.log(v().yes);
+v=L('M4Verifier');for(let i=0;i<4;i++){v().tries[i].pick();console.log(v().verdict,v().why);v().again()}v().type(ty('121'));v().go();console.log(v().no,v().nm);
